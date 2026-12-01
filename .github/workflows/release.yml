@@ -1,0 +1,37 @@
+name: Release
+
+# À chaque push d'un tag v* : construit les archives de la release
+# (assets.zip + ousmane-hamadou.zip) depuis le contenu exact du commit,
+# puis publie la release GitHub avec les deux archives attachées.
+# Le notebook télécharge ces archives automatiquement (cellule 4) —
+# quiconque télécharge la release peut tout reproduire sans rien configurer.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 (la cible de la spécification)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Construire les archives
+        run: python build_release.py
+
+      - name: Publier la release avec les archives
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/assets.zip
+            dist/ousmane-hamadou.zip
+          generate_release_notes: true

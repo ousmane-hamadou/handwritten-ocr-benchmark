@@ -1,0 +1,10 @@
+results/
+dist/
+sample/page_*.png
+sample/ground_truth.txt
+ousmane-hamadou/
+
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+.venv/
